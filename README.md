@@ -1,25 +1,28 @@
-# NeoCloud application template
+# NeoCloud Projects
 
-Use this GitHub template to create an independent NeoCloud app. The starter exposes a small HTTP endpoint so you can verify packaging, release, and installation before writing product code.
+Projects keeps a status board, an issue list, and a tree of pages in each project. The app stores records in its own NeoCloud Postgres schema. It uses Framework7 9.4.0 with an iOS theme and includes the browser assets in its release archive.
 
-## Initialise and develop
-
-1. Select **Use this template** in GitHub and clone the generated repository.
-2. Set `app`, `name`, and `description` in `app/neocloud.json`. The manifest supplies the archive prefix and catalog metadata. Declare only the platform modules and resource URI permissions that the application needs.
-3. Replace the [starter requirements](requirements/index.md) with the app's vault. For a UI app, finish the reviewed SwiftUI prototype and target-device verification before building the web UI. [Product Requirements and UX Design](https://flying-dice.atlassian.net/wiki/spaces/NEOC/pages/47874049)
-4. Put the Luau entry at `app/main.luau`, or point `entry` to its location. Place web assets under `app/public/` when the app needs them.
-
-Run the packager tests and build an archive locally with Python 3.9 or newer.
+## Run locally
 
 ```sh
-python3 -m unittest discover -s tests
-python3 scripts/package_release.py v0.0.0-dev dist
+npm ci --ignore-scripts
+npm run build
+neocloud dev app
 ```
 
-Use `neocloud deploy app --url "$NEOCLOUD_URL" --grant-declared` against a scratch node where you can grant the declared modules. Query `GET /apps/<app>/api/health` to check the starter. [NeoCloud manual](https://github.com/flying-dice/neoc/blob/main/crates/neocloud/README.md#the-catalog-apps-from-release-archives)
+Open `/apps/projects/` on the dev node. Run the functional tests against a disposable deployment. The test creates and deletes project records.
 
-## Release and install
+```sh
+PROJECTS_TEST_API=http://127.0.0.1:8080/apps/projects/api/ python3 -m unittest discover -s tests
+```
 
-Push a new `vX.Y.Z` tag. GitHub Actions runs the checks and publishes `<app>-X.Y.Z.tar.gz` using its repository token. A tag such as `v0.1.0-rc.1` publishes a prerelease.
+A release is a GitHub Actions archive built from `app/`. Its manifest grants HTTP, SQL, Unicode text measurement, and the Apps registry binding. It runs on a scratch node without the registry.
 
-In NeoCloud, choose **Projects → Add from releases**, select **GitHub**, enter your repository and set the asset pattern to `<app>-*.tar.gz`. NeoCloud can read public repositories anonymously within GitHub’s rate limit. A token with read access to repository contents raises that limit. For a private repository, give NeoCloud a token with read access to its contents. Accept the app's declared modules on first install.
+## Port status
+
+The first prerelease implements project creation and removal, issue creation, editing and movement, page creation and editing, and the six agent operations. Browser verification covered Board, issue detail and Pages navigation. API tests cover issue keys, moves, page hierarchy, optimistic revision checks, and cascades.
+
+The remaining verification includes touch dragging, VoiceOver, and the complete failure recovery and unsaved editor journey. The browser preview shows differences from native navigation chrome and content spacing. The prerelease has not been accepted as full acceptance-criteria parity.
+
+- [Requirements vault](requirements/index.md)
+- [Approval evidence and comparison](requirements/approval/index.md)

@@ -1,0 +1,67 @@
+:root {
+  --f7-theme-color: #4644ae;
+  --f7-panel-width: 220px;
+  --meta-color: #555d6b;
+  --project-divider: color-mix(in srgb, currentColor 8%, transparent);
+}
+.dark {
+  --f7-theme-color: #b0aeff;
+  --meta-color: #b4bdca;
+}
+body { margin: 0; }
+button.link { font: inherit; }
+.f7-icons { font-size: 23px; }
+.project-header { padding: 14px 17px 17px; border-bottom: 1px solid var(--project-divider); }
+.project-header h1 { margin: 0; font-size: 33px; line-height: 1.1; overflow-wrap: anywhere; }
+.project-title { display: flex; align-items: center; gap: 13px; margin-bottom: 15px; }
+.project-tile {
+  display: inline-grid; place-items: center; flex: 0 0 47px; height: 47px;
+  color: var(--f7-theme-color); background: color-mix(in srgb, var(--f7-theme-color) 12%, transparent);
+  border-radius: 13px;
+}
+.project-title .meta { margin: 4px 0 0; }
+.project-title .add-wide { margin-inline-start: auto; }
+.project-header .segmented { max-width: 430px; }
+.meta { color: var(--meta-color); }
+.project-list-mark { color: var(--f7-theme-color); }
+.project-selected { background: color-mix(in srgb, var(--f7-theme-color) 12%, transparent); }
+.project-name, .row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board { display: grid; gap: 12px; padding: 17px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lane { min-width: 0; align-self: start; padding: 10px; border-radius: 17px; background: var(--f7-bars-bg-color); }
+.lane.target { outline: 2px solid var(--f7-theme-color); outline-offset: -2px; }
+.lane-header { display: flex; justify-content: space-between; align-items: center; padding: 5px; }
+.lane-header h2 { margin: 0; font-size: 15px; }
+.lane-count { color: var(--meta-color); }
+.issue-card { margin: 9px 0 0; }
+.issue-card .card-content { padding: 10px; }
+.issue-main { display: block; text-align: start; width: 100%; border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.issue-main:focus-visible { outline: 2px solid var(--f7-theme-color); border-radius: 5px; }
+.issue-name { margin: 5px 0; overflow-wrap: anywhere; font-weight: 650; }
+.issue-key { color: var(--meta-color); font: 600 11px ui-monospace, monospace; }
+.issue-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.issue-actions { margin-inline-start: auto; min-height: 44px; }
+.chip { height: 25px; }
+.chip.high { --f7-chip-bg-color: #f6e8ec; --f7-chip-text-color: #9a3442; }
+.chip.medium { --f7-chip-bg-color: #f6eddf; --f7-chip-text-color: #8a4c00; }
+.listing { padding-inline: 16px; }
+.editor-notice { margin: 0; }
+textarea { min-height: 110px; }
+[hidden] { display: none !important; }
+@media (max-width: 699px) {
+  .board { grid-template-columns: repeat(3, 260px); overflow-x: auto; overscroll-behavior-inline: contain; }
+  .project-title .add-wide { display: none; }
+}
+@media (min-width: 900px) {
+  .panel-in-breakpoint ~ .view-main .open-library { display: none; }
+}
+
+/* Close the measured native-baseline gaps in the project heading and board. */
+.view-main { --f7-page-bg-color: light-dark(#fff, #17171a); }
+button.link {
+  appearance: none; border: 0; background: transparent; color: var(--f7-theme-color);
+}
+.project-title > div { flex: 1 1 auto; min-width: 0; }
+.project-title .button, .issue-actions { width: auto; flex: 0 0 auto; }
+.project-title .add-wide { white-space: nowrap; }
+.lane { background: light-dark(#f1f2f7, #24242a); }
+.panel-left .list .item-content { justify-content: flex-start; }

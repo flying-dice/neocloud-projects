@@ -1,8 +1,8 @@
 {
-  "app": "starter",
-  "name": "NeoCloud starter",
+  "app": "projects",
+  "name": "Projects",
+  "description": "A project board, issue list, and pages in one workspace.",
   "version": "0.0.0-dev",
-  "description": "A minimal NeoCloud HTTP application.",
-  "entry": "main.luau",
-  "apis": ["neocloud:http"]
+  "apis": ["neocloud:http", "neocloud:sql", "lib:unicode"],
+  "resource_allowlist": ["kv://apps/registry"]
 }

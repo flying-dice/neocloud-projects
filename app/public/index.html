@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="vendor/framework7-bundle.min.css">
+  <link rel="stylesheet" href="vendor/framework7-icons.css">
+  <link rel="stylesheet" href="style.css">
+  <title>Projects</title>
+</head>
+<body>
+  <div id="app">
+    <aside class="panel panel-left panel-cover panel-init" aria-label="Projects">
+      <div class="view"><div class="page">
+        <div class="navbar">
+          <div class="navbar-inner">
+            <div class="title">Projects</div>
+            <div class="right"><button type="button" class="link" data-action="new-project" aria-label="New project"><i class="f7-icons" aria-hidden="true">plus</i></button></div>
+          </div>
+        </div>
+        <div class="page-content">
+          <div class="list list-strong list-dividers-ios" id="project-list"></div>
+        </div>
+      </div></div>
+    </aside>
+    <main class="view view-main" aria-label="Project workspace">
+      <div class="page">
+        <div class="navbar">
+          <div class="navbar-inner">
+            <div class="left open-library"><button type="button" class="link panel-open" data-panel=".panel-left" aria-label="Project list"><i class="f7-icons" aria-hidden="true">sidebar_left</i></button></div>
+            <div class="title">Projects</div>
+            <div class="right"><button type="button" class="link" data-action="new-issue" aria-label="Add issue"><i class="f7-icons" aria-hidden="true">plus</i></button></div>
+          </div>
+        </div>
+        <div class="page-content">
+          <div id="workspace"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="vendor/framework7-bundle.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
