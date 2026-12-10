@@ -30,6 +30,11 @@ A clean checkout packaged the tracked runtime files without npm.
 
 ## Related
 
+| Installed Projects board | Light | Dark |
+| --- | --- | --- |
+| iPad | [Sidebar and board](../designs/images/projects-fleet-ipad-light.png) | [Sidebar and board](../designs/images/projects-fleet-ipad-dark.png) |
+| iPhone | [Compact board](../designs/images/projects-fleet-iphone-light.png) | [Compact board](../designs/images/projects-fleet-iphone-dark.png) |
+
 - [Approved iPhone and iPad baselines](../approval/index.md)
 - [Projects window](../designs/002-projects-window.md)
 - [Keep or discard unsaved changes](014-keep-or-discard-changes.md)
