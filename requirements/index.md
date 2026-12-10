@@ -41,6 +41,8 @@ Grounded in the owner's brief (an issue board plus pages beside each project; ag
 - [Write a page as an agent](stories/020-write-a-page-as-an-agent.md)
 - [See agents' changes arrive](stories/021-keep-in-step-with-agents.md)
 
+- [Use the Fleet Projects workspace](stories/022-use-the-fleet-workspace.md)
+
 ## Designs
 
 - [Agent projects](designs/001-agent-projects.md) (API proposal)

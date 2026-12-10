@@ -4,42 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="vendor/framework7-bundle.min.css">
-  <link rel="stylesheet" href="vendor/framework7-icons.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" id="app-styles">
   <title>Projects</title>
+  <script>
+    if (/^\/apps\/[^/]+$/.test(location.pathname)) {
+      history.replaceState(null, '', location.pathname + '/' + location.search + location.hash);
+    }
+    document.querySelector('#app-styles').href = './style.css';
+  </script>
 </head>
 <body>
-  <div id="app">
-    <aside class="panel panel-left panel-cover panel-init" aria-label="Projects">
-      <div class="view"><div class="page">
-        <div class="navbar">
-          <div class="navbar-inner">
-            <div class="title">Projects</div>
-            <div class="right"><button type="button" class="link" data-action="new-project" aria-label="New project"><i class="f7-icons" aria-hidden="true">plus</i></button></div>
-          </div>
-        </div>
-        <div class="page-content">
-          <div class="list list-strong list-dividers-ios" id="project-list"></div>
-        </div>
-      </div></div>
-    </aside>
-    <main class="view view-main" aria-label="Project workspace">
-      <div class="page">
-        <div class="navbar">
-          <div class="navbar-inner">
-            <div class="left open-library"><button type="button" class="link panel-open" data-panel=".panel-left" aria-label="Project list"><i class="f7-icons" aria-hidden="true">sidebar_left</i></button></div>
-            <div class="title">Projects</div>
-            <div class="right"><button type="button" class="link" data-action="new-issue" aria-label="Add issue"><i class="f7-icons" aria-hidden="true">plus</i></button></div>
-          </div>
-        </div>
-        <div class="page-content">
-          <div id="workspace"></div>
-        </div>
-      </div>
-    </main>
-  </div>
-  <script src="vendor/framework7-bundle.min.js"></script>
-  <script type="module" src="app.js"></script>
+  <ui-window draws-system-chrome="false" tint-color="var(--accent)">
+    <div id="app" class="projects">
+      <aside class="library" aria-label="Projects" data-testid="projects-sidebar">
+        <header class="library-header">
+          <ui-button class="sidebar-back" configuration="plain" image="caret-left" data-action="sidebar-close" aria-label="Back to project workspace" data-testid="sidebar-back"></ui-button>
+          <h2 tabindex="-1">Projects</h2>
+          <ui-button configuration="plain" image="plus" data-action="new-project" aria-label="New project" data-testid="new-project"></ui-button>
+        </header>
+        <p class="meta library-count"></p>
+        <div id="project-list" data-testid="project-list"></div>
+      </aside>
+      <main class="workspace-pane" aria-label="Project workspace">
+        <header class="compact-bar">
+          <ui-button class="glass" configuration="plain" image="sidebar" data-action="sidebar-open" aria-controls="project-list" aria-expanded="false" aria-label="Project list" data-testid="sidebar-toggle"></ui-button>
+          <h2>Projects</h2>
+          <ui-button class="glass compact-add" configuration="plain" image="plus" data-action="new-issue" aria-label="Add issue" data-testid="compact-add"></ui-button>
+        </header>
+        <div id="workspace"></div>
+      </main>
+      <button class="scrim" type="button" data-action="sidebar-close" aria-label="Close project list" tabindex="-1"></button>
+      <div class="toast" role="status" data-testid="toast" hidden></div>
+    </div>
+    <dialog id="editor" aria-labelledby="editor-title" data-testid="editor"></dialog>
+    <dialog id="prompt" aria-labelledby="prompt-title" data-testid="dialog"></dialog>
+  </ui-window>
+  <script>
+    import('./app.js');
+  </script>
 </body>
 </html>
