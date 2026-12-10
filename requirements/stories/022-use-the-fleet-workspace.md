@@ -1,6 +1,6 @@
 ---
 type: story
-status: "IN PROGRESS"
+status: "VERIFIED"
 importance: "Must have"
 ---
 
@@ -21,6 +21,12 @@ pages in the same workspace.
   Discard Changes. Failed saves and incoming agent changes preserve draft text.
 - The packaged app loads its Fleet components from the app origin at both
   /apps/projects/ and /apps/projects, and works without a runtime package install.
+
+## Verification
+
+The release archive passed the Projects browser suite in Chromium and WebKit,
+including touch moves, both mount URLs, failed saves and agent-write conflicts.
+A clean checkout packaged the tracked runtime files without npm.
 
 ## Related
 
