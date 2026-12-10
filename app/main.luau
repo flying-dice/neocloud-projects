@@ -1,6 +1,6 @@
 local http = require("neocloud:http")
 local sql = require("neocloud:sql")
-local unicode = require("lib:unicode")
+local unicode = require("@neoc/unicode")
 
 local SCHEMA = [[
 CREATE TABLE IF NOT EXISTS projects (

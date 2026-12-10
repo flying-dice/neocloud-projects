@@ -3,6 +3,6 @@
   "name": "Projects",
   "description": "A project board, issue list, and pages in one workspace.",
   "version": "0.0.0-dev",
-  "apis": ["neocloud:http", "neocloud:sql", "lib:unicode"],
+  "apis": ["neocloud:http", "neocloud:sql", "@neoc/unicode"],
   "resource_allowlist": ["kv://apps/registry"]
 }
