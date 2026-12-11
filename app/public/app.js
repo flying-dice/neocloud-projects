@@ -1,4 +1,4 @@
-import './uikit.js';
+import { observeWorkspaceBreakpointFocus } from './uikit.js';
 import './vendor/markdown-it.min.js';
 
 const markdown = window.markdownit({ html: false, breaks: true });
@@ -633,8 +633,20 @@ document.addEventListener('keydown', event => {
     editPage(find(state.pages, readerPage));
   }
 });
-wide.addEventListener('change', () => setLibrary(false, false));
-overlayWidth.addEventListener('change', () => setLibrary(root.classList.contains('show-primary'), false));
+observeWorkspaceBreakpointFocus(root, {
+  breakpoints: [wide, overlayWidth],
+  onChange(breakpoint) {
+    setLibrary(breakpoint !== wide && root.classList.contains('show-primary'), false);
+  },
+  fallback(previousFocus) {
+    const toggle = byTestId('sidebar-toggle');
+    const heading = byTestId('projects-sidebar-title');
+    if (root.classList.contains('show-primary')) return heading;
+    if (!wide.matches) return toggle;
+    if (previousFocus === toggle || byTestId('projects-sidebar').contains(previousFocus)) return heading;
+    return byTestId('project-title') || heading;
+  },
+});
 window.addEventListener('beforeunload', event => {
   if (editor?.dirty()) event.preventDefault();
 });
