@@ -31,6 +31,33 @@ class Workspace:
         self.concurrent_body = None
         self.unexpected = []
 
+    def use_approved_board(self):
+        self.projects = {
+            1: dict(id=1, name="Site refresh", key="WEB"),
+            2: dict(id=2, name="Component library", key="UI"),
+            3: dict(id=3, name="Onboarding", key="ONB"),
+        }
+        rows = [
+            (17, "Review first-run accessibility", "todo", "high", "task"),
+            (21, "Proof the release notes", "todo", "medium", "task"),
+            (23, "Update the support links", "todo", "low", "task"),
+            (12, "Refine keyboard navigation", "doing", "high", "bug"),
+            (19, "Capture mobile layouts", "doing", "medium", "task"),
+            (8, "Establish the page structure", "done", "medium", "task"),
+            (10, "Review the new navigation", "done", "low", "task"),
+        ]
+        self.issues = {
+            number: self.issue(number, 1, f"WEB-{number:02d}", title,
+                               status=status, priority=priority, type=kind)
+            for number, title, status, priority, kind in rows
+        }
+        for project_id, key, count in ((2, "UI", 3), (3, "ONB", 2)):
+            for number in range(1, count + 1):
+                issue_id = project_id * 100 + number
+                self.issues[issue_id] = self.issue(issue_id, project_id, f"{key}-{number}",
+                                                    f"Open task {number}")
+        self.issue_numbers[1] = 23
+
     @staticmethod
     def issue(id, project_id, key, title, **fields):
         issue = dict(id=id, project_id=project_id, key=key, title=title, description="",

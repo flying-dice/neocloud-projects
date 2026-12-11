@@ -61,6 +61,27 @@ class ProjectsBrowser(unittest.TestCase):
     def row(self, text, scope=None):
         return self.button(re.compile(rf"^{re.escape(text)}"), scope)
 
+    def capture(self, name):
+        if options.screenshots:
+            self.page.evaluate("document.fonts.ready")
+            self.page.screenshot(
+                path=options.screenshots / f"{options.browser}-{name}.png",
+                animations="disabled",
+            )
+
+    def assert_toolbar_center(self, test_id):
+        control = self.page.get_by_test_id(test_id)
+        target = control.bounding_box()
+        icon = control.locator('[part="image"]').bounding_box()
+        self.assertAlmostEqual(target["width"], 44, delta=0.5)
+        self.assertAlmostEqual(target["height"], 44, delta=0.5)
+        for axis, side in (("x", "width"), ("y", "height")):
+            self.assertAlmostEqual(
+                target[axis] + target[side] / 2,
+                icon[axis] + icon[side] / 2,
+                delta=2,
+            )
+
     def no_overflow(self):
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),
                              self.page.viewport_size["width"])
@@ -70,6 +91,32 @@ class ProjectsBrowser(unittest.TestCase):
         self.row("Design brief").tap()
         self.button("Edit").tap()
         return self.field("Text")
+
+    def test_reference_board_and_toolbar_placement(self):
+        self.workspace.use_approved_board()
+        for name, width, height in (
+            ("desktop", 1280, 900), ("ipad", 1032, 1352), ("tablet", 834, 1210),
+            ("landscape", 874, 402), ("iphone", 402, 815),
+        ):
+            for theme in ("light", "dark"):
+                with self.subTest(name=name, theme=theme):
+                    self.open(width, height, theme)
+                    expect(self.page.get_by_test_id("project-title")).to_have_text("Site refresh")
+                    board = self.page.get_by_test_id("project-board")
+                    expect(self.lane("todo")).to_be_visible()
+                    if width < 900:
+                        self.assert_toolbar_center("sidebar-toggle")
+                        self.assert_toolbar_center("compact-add")
+                    if name == "ipad":
+                        sidebar = self.page.get_by_test_id("projects-sidebar").bounding_box()
+                        self.assertAlmostEqual(sidebar["width"], 220, delta=1)
+                        self.assertAlmostEqual(board.bounding_box()["x"], 220, delta=1)
+                    if name == "iphone":
+                        lane = self.lane("todo").bounding_box()
+                        self.assertAlmostEqual(lane["x"], 17, delta=1)
+                        self.assertAlmostEqual(lane["width"], 270, delta=1)
+                    self.no_overflow()
+                    self.capture(f"reference-{name}-{theme}")
 
     def test_fleet_layout_and_board_order(self):
         for width, height in ((1032, 1376), (834, 1210), (402, 874), (360, 420)):
@@ -311,8 +358,11 @@ if __name__ == "__main__":
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")
     parser.add_argument("--browser-executable", type=Path)
     parser.add_argument("--public-dir", type=Path, required=True)
+    parser.add_argument("--screenshots", type=Path)
     parser.add_argument("tests", nargs="*")
     options = parser.parse_args()
+    if options.screenshots:
+        options.screenshots.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright:
         browser = getattr(playwright, options.browser).launch(executable_path=options.browser_executable)
         test_names = [f"ProjectsBrowser.{name}" if name.startswith("test_") else name

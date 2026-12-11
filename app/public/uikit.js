@@ -2159,7 +2159,7 @@ var mt = class {
 	textFieldRoundedRectCornerRadius: 6,
 	searchFieldCornerRadius: 6,
 	alertCornerRadius: 10,
-	actionSheetCornerRadius: 12,
+	actionSheetCornerRadius: 10,
 	menuCornerRadius: 10,
 	popoverCornerRadius: 10,
 	sheetCornerRadius: 12,
@@ -2170,7 +2170,6 @@ var mt = class {
 	listInsetGroupedInset: 12,
 	sidebarCellMinHeight: 28,
 	sidebarCellHorizontalInset: 10,
-	menuRowMinHeight: 28,
 	menuRowInsetH: 12,
 	menuGroupSeparatorHeight: 6,
 	buttonMiniInsetV: 3,
@@ -25433,6 +25432,7 @@ Hr("ui-segmented-control", class extends ua {
       padding: 0 var(--ui-m-segmented-control-segment-padding-h); color: var(--ui-color-label); ${q(13, "regular")} }
     :host([apportions]) .track { grid-auto-columns: auto; }
     .seg.selected { ${q(13, "semibold")} }
+    .seg:focus-visible { outline: 2px solid var(--ui-tint); outline-offset: -2px; border-radius: var(--_r, 9px); }
     .seg[disabled] { color: var(--ui-color-tertiary-label); }
     .seg span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* UIKit sizes the equal segments from the labels at one fixed weight (a 269 pt "Board" control is 269 pt with any
@@ -25505,7 +25505,10 @@ Hr("ui-segmented-control", class extends ua {
       <div class="track">${a}${this.items.map((e, r) => {
 			let i = r === t, a = r === 0 || r === t || r - 1 === t, o = i && this.apportionsSegmentWidthsByContent ? w`<div class="thumb" style="inset:var(--ui-m-segmented-control-inset)"><ui-shape radius="7" fill=${n}></ui-shape></div>` : E;
 			return w`<button class="seg ${i ? "selected" : ""} ${this.pressedIndex === r ? "pressed" : ""}" data-index=${r} role="tab" aria-selected=${i}
-            ?disabled=${e.enabled === !1} @pointerdown=${(e) => this.down(r, e)}>
+            ?disabled=${!this.effectivelyEnabled || e.enabled === !1} @pointerdown=${(e) => this.down(r, e)}
+            @click=${(e) => {
+				e.detail === 0 && this.select(r);
+			}}>
           ${o}<span class="divider ${a ? "hidden" : ""}"></span>
           ${e.image ? w`<ui-image-view .image=${e.image} point-size="13" symbol-weight=${i ? "semibold" : "regular"} tint-color="label"></ui-image-view>` : E}
           ${e.title ? w`<span class="t" data-t=${e.title}><span>${e.title}</span></span>` : E}</button>`;

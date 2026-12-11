@@ -77,7 +77,7 @@ function toast(text, undo) {
 
 function setLibrary(open, focus = true) {
   if (wide.matches) open = false;
-  root.classList.toggle('show-library', open);
+  root.classList.toggle('show-primary', open);
   const toggle = byTestId('sidebar-toggle');
   toggle.setAttribute('aria-expanded', String(open));
   const overlay = open && overlayWidth.matches;
@@ -157,10 +157,10 @@ function render({ restoreFocus = true } = {}) {
   root.querySelector('.library-count').textContent = `${state.projects.length} ${state.projects.length === 1 ? 'project' : 'projects'}`;
   library.innerHTML = state.error && !state.projects.length
     ? '<p class="library-empty">Projects Didn’t Load</p><button class="plain-action" data-action="reload" data-testid="retry-projects">Try Again</button>'
-    : `<ul>${state.projects.map(project => {
+    : `<ul class="ui-list">${state.projects.map(project => {
       const count = projectIssues(project.id).filter(issue => issue.status !== 'done').length;
       const current = state.project === project.id;
-      return `<li><button class="project-row ${current ? 'selected' : ''}" data-action="project" data-id="${project.id}"
+      return `<li><button class="ui-list-row ui-list-row--sidebar project-row ${current ? 'selected' : ''}" data-action="project" data-id="${project.id}"
         data-testid="project-${escape(project.key)}" aria-current="${current}" aria-label="${escape(`${project.name}, ${project.key}, ${count} open`)}">
         <span class="project-glyph" data-color="${(project.id - 1) % 8}">${icon(describeProject(project))}</span>
         <span class="project-name">${escape(project.name)}</span><span class="meta">${count}</span>
@@ -623,7 +623,7 @@ document.addEventListener('keydown', event => {
     return;
   }
   if (promptDialog.open || event.defaultPrevented) return;
-  if (event.key === 'Escape' && root.classList.contains('show-library') && !editorDialog.open) {
+  if (event.key === 'Escape' && root.classList.contains('show-primary') && !editorDialog.open) {
     setLibrary(false);
   } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's' && editor) {
     event.preventDefault();
@@ -634,7 +634,7 @@ document.addEventListener('keydown', event => {
   }
 });
 wide.addEventListener('change', () => setLibrary(false, false));
-overlayWidth.addEventListener('change', () => setLibrary(root.classList.contains('show-library'), false));
+overlayWidth.addEventListener('change', () => setLibrary(root.classList.contains('show-primary'), false));
 window.addEventListener('beforeunload', event => {
   if (editor?.dirty()) event.preventDefault();
 });
