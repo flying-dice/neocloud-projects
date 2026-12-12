@@ -1,0 +1,79 @@
+/* What the approved Projects card has of its own (neocloud-apps/design/2026-12-03-migration-review/05-projects.png).
+   The accent is the window's tint-color (App.svelte); everything else is the kit's. */
+
+/* The card's divider: the project list 220 at 1032 wide */
+.ui-workspace { --ui-workspace-primary-width: clamp(196px, 21.32vw, 280px); }
+
+/* Sidebar: the project count under the title, the plus at the pane's edge, rows 12 in; docked, the title and count
+   read as one heading as on the card */
+.sidebar-bar { padding-inline-end: 4px; }
+.sidebar-count { margin: 0 16px; }
+.places { padding: 12px; }
+@media (width >= 900px) {
+  .sidebar-bar { min-height: 44px; padding-block-start: 11px; }
+  .sidebar-count { margin-block-start: -5px; }
+  .places { padding-block-start: 19px; }
+}
+
+/* Phone and tablet toolbar: the title centred between the round buttons */
+.compact-title { text-align: center; }
+
+/* Project heading: the 48 pt tile, title and counts with Add Issue at the trailing edge, the view selector under them,
+   a rule across the pane below; the card's 26 inset on wide panes */
+.project-header { display: grid; gap: 16px; padding: 24px 16px 16px; border-block-end: 1px solid var(--ui-list-separator); }
+.project-heading { display: flex; align-items: center; gap: 12px; min-width: 0; --ui-icon-tile-size: 48px; }
+.project-header ui-segmented-control { display: flex; max-width: 430px; }
+@media (width < 900px) { .wide-add { display: none; } }
+@media (width >= 900px) { .project-header { padding: 26px 26px 16px; } }
+
+/* Ellipsis actions for touch and keyboard (not drawn on the card): shown on hover, focus and coarse pointers */
+:is(.project-actions, .issue-actions) { opacity: 0; }
+:is(.project-heading, .issue):is(:hover, :focus-within) :is(.project-actions, .issue-actions) { opacity: 1; }
+@media (pointer: coarse) { :is(.project-actions, .issue-actions) { opacity: 1; } }
+
+/* Board: three lanes 13 apart, 18 in on wide panes; on a narrow pane a 270 first lane with the next one peeking */
+#workspace { container-type: inline-size; }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 13px; padding: 18px; }
+@container (width < 640px) {
+  .board { grid-template-columns: repeat(3, min(270px, 78cqi)); padding: 18px 16px; overflow-x: auto;
+    overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 16px; }
+  .lane { scroll-snap-align: start; }
+}
+
+/* A lane: a grouped island with its status, title and count over cards 12 apart */
+.lane { display: grid; gap: 12px; padding: 10px 11px 11px; border-radius: 14px; background: var(--ui-workspace-plain-fill); }
+.lane.target { outline: 2px solid var(--ui-tint); outline-offset: -2px; }
+.lane-header { display: flex; align-items: center; gap: 8px; min-height: 30px; padding-inline: 4px; }
+.lane-title { flex: 1; min-width: 0; }
+.lane-cards { display: grid; gap: 12px; }
+.lane-empty { padding: 0 4px 4px; }
+
+/* An issue card: key, title and pills stacked, its actions at the top-right corner */
+.issue { position: relative; }
+.issue.dragging { opacity: 0.45; }
+.issue .ui-list-row--card { padding: 10px 10px 12px; }
+.issue .ui-list-content { display: grid; gap: 6px; }
+.issue-key { margin: 0; padding-inline-end: 34px; font-family: var(--fleet-font-family-mono); }
+.issue-title { margin: 0; font: var(--fleet-font-subheadline-bold); }
+.issue-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 2px; }
+.issue-actions { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
+
+/* Issues and Pages: rows straight on the pane, 16 in; pages indented by depth */
+.listing, .warning { margin: 16px; }
+.listing > p { margin-block-end: 8px; }
+.listing li { padding-inline-start: var(--indent, 0); }
+
+/* Sheets: Cancel, the centred title and the confirm action pinned to the top; fields 16 apart; page sheets as wide as
+   the prototype's reading column */
+.sheet-form, .page-reading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.sheet-bar { position: sticky; top: -16px; z-index: 1; margin: -16px -16px 0; background: var(--ui-sheet-surface); }
+.sheet-title { text-align: center; }
+.sheet-form ui-segmented-control { display: flex; }
+.page-sheet { --ui-sheet-max-width: 760px; }
+
+/* A page: its title in Title 1, its text in body type with headings and code kept inside the sheet */
+.page-title { font: var(--fleet-font-title1); }
+.markdown :is(h1, h2, h3, h4) { margin-block: 16px 8px; font: var(--fleet-font-headline); }
+.markdown :is(p, ul, ol, pre) { margin-block: 0 12px; }
+.markdown pre { overflow: auto; }
+.markdown img { max-width: 100%; }
