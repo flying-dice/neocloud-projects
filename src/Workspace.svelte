@@ -15,16 +15,18 @@
 
 <section class="ui-workspace-list ui-workspace-list--plain ui-workspace-pane" aria-label="Project workspace"
   inert={app.sidebarOpen && app.overlay}>
-  <header class="ui-title-bar compact-bar ui-workspace-toggle">
+  <header class="ui-title-bar ui-title-bar--centered compact-bar ui-workspace-toggle">
     <button class="ui-toolbar-icon ui-toolbar-icon--glass" type="button" aria-label="Project list" aria-controls="projects-sidebar"
       aria-expanded={app.sidebarOpen} data-testid="sidebar-toggle" onclick={() => setLibrary(true)}>
       <ui-image-view image="sidebar.left" point-size="19" aria-hidden="true"></ui-image-view>
     </button>
-    <h2 class="ui-title-bar-title ui-title-bar-title--inline compact-title">Projects</h2>
-    <button class="ui-toolbar-icon ui-toolbar-icon--glass" type="button" hidden={!project} aria-label={pages ? 'New page' : 'Add issue'}
-      data-testid="compact-add" onclick={event => add(event.currentTarget)}>
-      <ui-image-view image="plus" point-size="19" aria-hidden="true"></ui-image-view>
-    </button>
+    <h2 class="ui-title-bar-title ui-title-bar-title--inline">Projects</h2>
+    <div class="ui-title-bar-actions">
+      <button class="ui-toolbar-icon ui-toolbar-icon--glass" type="button" hidden={!project} aria-label={pages ? 'New page' : 'Add issue'}
+        data-testid="compact-add" onclick={event => add(event.currentTarget)}>
+        <ui-image-view image="plus" point-size="19" aria-hidden="true"></ui-image-view>
+      </button>
+    </div>
   </header>
   <div id="workspace" class="ui-workspace-scroll">
     {#if app.error && app.projects.length}
@@ -44,11 +46,9 @@
         {/if}
       </ui-content-unavailable-view>
     {:else}
-      <header class="project-header">
+      <header class="project-header ui-workspace-pane-header ui-workspace-pane-header--always">
         <div class="project-heading">
-          <span class="ui-list-icon-tile ui-list-icon-tile--tinted" style:--ui-tone={projectColour(project)} aria-hidden="true">
-            <ui-image-view image={projectTileGlyph(project)} point-size="22" tint-color="currentColor"></ui-image-view>
-          </span>
+          <ui-icon-tile image={projectTileGlyph(project)} point-size="22" style:--ui-tone={projectColour(project)}></ui-icon-tile>
           <div class="ui-list-content">
             <h1 class="ui-title-bar-title" tabindex="-1" data-testid="project-title">{project.name}</h1>
             <p class="ui-list-subtitle ui-list-secondary">{project.key} · {open} open · {issues.length - open} done</p>

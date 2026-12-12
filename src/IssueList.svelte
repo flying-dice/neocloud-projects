@@ -13,9 +13,7 @@
         <li>
           <button class="ui-list-row ui-list-row--media" type="button" data-testid={'list-issue-' + issue.key}
             onclick={event => issueForm(issue, event.currentTarget)}>
-            <span class="ui-list-icon-tile ui-list-icon-tile--tinted" data-tone={typeLook[issue.type].tone} aria-hidden="true">
-              <ui-image-view image={typeLook[issue.type].symbol} point-size="15" tint-color="currentColor"></ui-image-view>
-            </span>
+            <ui-icon-tile image={typeLook[issue.type].symbol} point-size="15" data-tone={typeLook[issue.type].tone}></ui-icon-tile>
             <span class="ui-list-content">
               <span class="ui-list-headline">
                 <span class="ui-list-title">{issue.title}</span>

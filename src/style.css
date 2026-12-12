@@ -8,19 +8,17 @@
    read as one heading as on the card */
 .sidebar-bar { padding-inline-end: 4px; }
 .sidebar-count { margin: 0 16px; }
-.places { padding: 12px; }
+.ui-workspace-primary { --ui-sidebar-padding: 12px; }
 @media (width >= 900px) {
   .sidebar-bar { min-height: 44px; padding-block-start: 11px; }
   .sidebar-count { margin-block-start: -5px; }
-  .places { padding-block-start: 19px; }
+  .ui-workspace-primary { --ui-sidebar-padding: 19px 12px 12px; }
 }
 
-/* Phone and tablet toolbar: the title centred between the round buttons */
-.compact-title { text-align: center; }
-
 /* Project heading: the 48 pt tile, title and counts with Add Issue at the trailing edge, the view selector under them,
-   a rule across the pane below; the card's 26 inset on wide panes */
-.project-header { display: grid; gap: 16px; padding: 24px 16px 16px; border-block-end: 1px solid var(--ui-list-separator); }
+   a rule across the pane below (the Kit's pane header, --always as the iPhone card draws it too); the card's 26 inset
+   on wide panes */
+.project-header { display: grid; gap: 16px; padding: 24px 16px 16px; }
 .project-heading { display: flex; align-items: center; gap: 12px; min-width: 0; --ui-icon-tile-size: 48px; }
 .project-header ui-segmented-control { display: flex; max-width: 430px; }
 @media (width < 900px) { .wide-add { display: none; } }
@@ -49,7 +47,7 @@
 .issue.dragging { opacity: 0.45; }
 .issue .ui-list-row--card { padding: 10px 10px 12px; }
 .issue .ui-list-content { display: grid; gap: 6px; }
-.issue-key { margin: 0; font-family: var(--fleet-font-family-mono); }
+.issue-key { margin: 0; }
 .issue-title { margin: 0; font: var(--fleet-font-subheadline-bold); }
 .issue-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 2px; }
 
@@ -61,7 +59,6 @@
 /* Sheets: Cancel, the centred title and the confirm action in the Kit's pinned .ui-sheet-header; fields 16 apart; page
    sheets as wide as the prototype's reading column */
 .sheet-form, .page-reading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.sheet-title { text-align: center; }
 .sheet-form ui-segmented-control { display: flex; }
 .page-sheet { --ui-sheet-max-width: 760px; }
 

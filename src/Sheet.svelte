@@ -27,10 +27,12 @@
   aria-labelledby="editor-title" data-testid="editor" oncancel={cancelled}>
   {#if editor}
     <form class="ui-sheet-form sheet-form" novalidate oninput={edited} onsubmit={event => { event.preventDefault(); submitEditor(); }}>
-      <header class="ui-title-bar ui-sheet-header">
+      <header class="ui-title-bar ui-title-bar--centered ui-sheet-header">
         <button class="ui-toolbar-back" type="button" data-testid="editor-cancel" onclick={leaveEditor}><span>{editor.back}</span></button>
-        <h2 id="editor-title" class="ui-title-bar-title ui-title-bar-title--inline sheet-title">{editor.title}</h2>
-        <button class="ui-toolbar-back" type="submit" disabled={!canSave(editor)} data-testid="editor-save"><strong>{editor.submit}</strong></button>
+        <h2 id="editor-title" class="ui-title-bar-title ui-title-bar-title--inline">{editor.title}</h2>
+        <div class="ui-title-bar-actions">
+          <button class="ui-toolbar-back" type="submit" disabled={!canSave(editor)} data-testid="editor-save"><strong>{editor.submit}</strong></button>
+        </div>
       </header>
 
       {#if editor.kind === 'project'}
@@ -82,16 +84,18 @@
       {/if}
     </form>
   {:else if page}
-    <header class="ui-title-bar ui-sheet-header">
+    <header class="ui-title-bar ui-title-bar--centered ui-sheet-header">
       <button class="ui-toolbar-back" type="button" data-testid="reader-back" onclick={readerBack}>
         <ui-image-view image="chevron.backward" point-size="17" symbol-weight="semibold" tint-color="currentColor" aria-hidden="true"></ui-image-view>
         <span>{parent?.title || 'Pages'}</span>
       </button>
-      <h2 id="editor-title" class="ui-title-bar-title ui-title-bar-title--inline sheet-title">Page</h2>
-      <button class="ui-toolbar-back" type="button" data-testid="edit-page" onclick={() => editPage(page)}>Edit</button>
-      <button class="ui-toolbar-icon" type="button" aria-label="Page actions" data-testid="page-actions" onclick={pageMenu}>
-        <ui-image-view image="ellipsis.circle" point-size="19" aria-hidden="true"></ui-image-view>
-      </button>
+      <h2 id="editor-title" class="ui-title-bar-title ui-title-bar-title--inline">Page</h2>
+      <div class="ui-title-bar-actions">
+        <button class="ui-toolbar-back" type="button" data-testid="edit-page" onclick={() => editPage(page)}>Edit</button>
+        <button class="ui-toolbar-icon" type="button" aria-label="Page actions" data-testid="page-actions" onclick={pageMenu}>
+          <ui-image-view image="ellipsis.circle" point-size="19" aria-hidden="true"></ui-image-view>
+        </button>
+      </div>
     </header>
     <article class="page-reading">
       <h1 class="page-title">{page.title}</h1>

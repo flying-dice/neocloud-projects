@@ -17,7 +17,7 @@
     </button>
   </header>
   <p class="ui-list-footnote ui-list-secondary sidebar-count"><span>{plural(app.projects.length, 'project')}</span></p>
-  <nav class="ui-workspace-scroll places" aria-label="Project list" data-testid="project-list">
+  <nav class="ui-workspace-scroll ui-sidebar-content" aria-label="Project list" data-testid="project-list">
     {#if app.error && !app.projects.length}
       <ui-content-unavailable-view layout="compact" heading-level="3" image="exclamationmark.triangle" text="Projects Didn’t Load">
         <ui-button configuration="plain" title="Try Again" data-testid="retry-projects" onprimaryActionTriggered={() => refresh()}></ui-button>

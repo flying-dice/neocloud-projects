@@ -14,9 +14,7 @@
         <li style:--indent={Math.min(depth, 8) * 12 + 'px'}>
           <button class="ui-list-row ui-list-row--media" type="button" data-testid={'page-' + page.id}
             onclick={event => showReader(page, event.currentTarget)}>
-            <span class="ui-list-icon-tile ui-list-icon-tile--tinted" aria-hidden="true">
-              <ui-image-view image="doc.text" point-size="15" tint-color="currentColor"></ui-image-view>
-            </span>
+            <ui-icon-tile image="doc.text" point-size="15"></ui-icon-tile>
             <span class="ui-list-content">
               <span class="ui-list-title">{page.title}</span>
               {#if trail}<span class="ui-list-footnote ui-list-secondary"><span>In {trail}</span></span>{/if}

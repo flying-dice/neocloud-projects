@@ -51,7 +51,7 @@
               <button class="ui-list-row ui-list-row--card" type="button" data-testid={'open-issue-' + issue.key}
                 aria-label={issueLabel(issue)} onclick={event => issueForm(issue, event.currentTarget)} use:contextMenu={() => cardMenu(issue)}>
                 <span class="ui-list-content">
-                  <span class="ui-list-caption ui-list-secondary issue-key">{issue.key}</span>
+                  <span class="ui-list-caption ui-list-secondary ui-mono issue-key">{issue.key}</span>
                   <span class="ui-list-subtitle issue-title">{issue.title}</span>
                   <span class="issue-tags">
                     {@render pill(priorityLook[issue.priority], priorities[issue.priority])}
