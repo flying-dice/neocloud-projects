@@ -26,11 +26,6 @@
 @media (width < 900px) { .wide-add { display: none; } }
 @media (width >= 900px) { .project-header { padding: 26px 26px 16px; } }
 
-/* Ellipsis actions for touch and keyboard (not drawn on the card): shown on hover, focus and coarse pointers */
-:is(.project-actions, .issue-actions) { opacity: 0; }
-:is(.project-heading, .issue):is(:hover, :focus-within) :is(.project-actions, .issue-actions) { opacity: 1; }
-@media (pointer: coarse) { :is(.project-actions, .issue-actions) { opacity: 1; } }
-
 /* Board: three lanes 13 apart, 18 in on wide panes; on a narrow pane a 270 first lane with the next one peeking */
 #workspace { container-type: inline-size; }
 .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 13px; padding: 18px; }
@@ -40,33 +35,32 @@
   .lane { scroll-snap-align: start; }
 }
 
-/* A lane: a grouped island with its status, title and count over cards 12 apart */
-.lane { display: grid; gap: 12px; padding: 10px 11px 11px; border-radius: 14px; background: var(--ui-workspace-plain-fill); }
+/* A lane: the Kit's grouped island (.ui-list--grouped) on the plain pane's canvas fill, the card's 14 radius, its status,
+   title and count over cards 12 apart; the cards on the pane's white */
+.lane { --ui-list-island-radius: 14px; --ui-list-surface: var(--ui-workspace-plain-fill); display: grid; gap: 12px; padding: 10px 11px 11px; }
+/* Story 006's drag feedback: the target column outlined, the dragged card's place faded */
 .lane.target { outline: 2px solid var(--ui-tint); outline-offset: -2px; }
 .lane-header { display: flex; align-items: center; gap: 8px; min-height: 30px; padding-inline: 4px; }
 .lane-title { flex: 1; min-width: 0; }
-.lane-cards { display: grid; gap: 12px; }
+.lane-cards { --ui-list-surface: var(--ui-workspace-plain-surface); display: grid; gap: 12px; }
 .lane-empty { padding: 0 4px 4px; }
 
-/* An issue card: key, title and pills stacked, its actions at the top-right corner */
-.issue { position: relative; }
+/* An issue card: key, title and pills stacked; its menu opens from the card itself (contextmenu.js) */
 .issue.dragging { opacity: 0.45; }
 .issue .ui-list-row--card { padding: 10px 10px 12px; }
 .issue .ui-list-content { display: grid; gap: 6px; }
-.issue-key { margin: 0; padding-inline-end: 34px; font-family: var(--fleet-font-family-mono); }
+.issue-key { margin: 0; font-family: var(--fleet-font-family-mono); }
 .issue-title { margin: 0; font: var(--fleet-font-subheadline-bold); }
 .issue-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 2px; }
-.issue-actions { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
 
 /* Issues and Pages: rows straight on the pane, 16 in; pages indented by depth */
 .listing, .warning { margin: 16px; }
 .listing > p { margin-block-end: 8px; }
 .listing li { padding-inline-start: var(--indent, 0); }
 
-/* Sheets: Cancel, the centred title and the confirm action pinned to the top; fields 16 apart; page sheets as wide as
-   the prototype's reading column */
+/* Sheets: Cancel, the centred title and the confirm action in the Kit's pinned .ui-sheet-header; fields 16 apart; page
+   sheets as wide as the prototype's reading column */
 .sheet-form, .page-reading { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.sheet-bar { position: sticky; top: -16px; z-index: 1; margin: -16px -16px 0; background: var(--ui-sheet-surface); }
 .sheet-title { text-align: center; }
 .sheet-form ui-segmented-control { display: flex; }
 .page-sheet { --ui-sheet-max-width: 760px; }

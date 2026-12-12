@@ -1,6 +1,7 @@
 <script>
   import { app, cardMenu, drop, issueForm } from './projects.svelte.js';
   import { issueLabel, lane, priorities, priorityLook, statuses, statusLook, typeLook, types } from './project.js';
+  import { contextMenu } from './contextmenu.js';
 
   let { issues } = $props();
   let target = $state(null);
@@ -33,7 +34,7 @@
   ondragleave={event => { if (!event.currentTarget.contains(event.relatedTarget)) target = null; }}>
   {#each Object.entries(statuses) as [status, title] (status)}
     {@const column = lane(issues, status)}
-    <section class="lane" class:target={target === status} data-status={status} aria-label={title} data-testid={'lane-' + status}
+    <section class="ui-list ui-list--grouped lane" class:target={target === status} data-status={status} aria-label={title} data-testid={'lane-' + status}
       ondragover={event => dragOver(event, status)} ondrop={event => dropped(event, status)}>
       <h2 class="ui-section-header lane-header">
         <span class="ui-list-state" data-tone={statusLook[status].tone}>
@@ -46,10 +47,9 @@
         <ul class="ui-list lane-cards">
           {#each column as issue (issue.id)}
             <li class="issue" class:dragging={app.dragging?.id === issue.id} draggable="true" data-issue={issue.id}
-              data-testid={'issue-card-' + issue.key} ondragstart={event => dragStart(event, issue)}
-              oncontextmenu={event => { event.preventDefault(); cardMenu(issue); }}>
+              data-testid={'issue-card-' + issue.key} ondragstart={event => dragStart(event, issue)}>
               <button class="ui-list-row ui-list-row--card" type="button" data-testid={'open-issue-' + issue.key}
-                aria-label={issueLabel(issue)} onclick={event => issueForm(issue, event.currentTarget)}>
+                aria-label={issueLabel(issue)} onclick={event => issueForm(issue, event.currentTarget)} use:contextMenu={() => cardMenu(issue)}>
                 <span class="ui-list-content">
                   <span class="ui-list-caption ui-list-secondary issue-key">{issue.key}</span>
                   <span class="ui-list-subtitle issue-title">{issue.title}</span>
@@ -58,10 +58,6 @@
                     {@render pill(typeLook[issue.type], types[issue.type])}
                   </span>
                 </span>
-              </button>
-              <button class="ui-toolbar-icon issue-actions" type="button" aria-label={'Move ' + issue.key} data-testid={'issue-actions-' + issue.key}
-                onclick={() => cardMenu(issue)}>
-                <ui-image-view image="ellipsis" point-size="17" aria-hidden="true"></ui-image-view>
               </button>
             </li>
           {/each}

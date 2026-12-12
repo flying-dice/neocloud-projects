@@ -82,6 +82,15 @@ class ProjectsBrowser(unittest.TestCase):
                 delta=2,
             )
 
+    def long_press(self, locator):
+        """A touch held 600 ms in place: the card's and the project row's menu on touch."""
+        box = locator.bounding_box()
+        point = dict(clientX=box["x"] + box["width"] / 2, clientY=box["y"] + box["height"] / 2,
+                     pointerType="touch", isPrimary=True, pointerId=7, bubbles=True)
+        locator.dispatch_event("pointerdown", point)
+        self.page.wait_for_timeout(600)
+        locator.dispatch_event("pointerup", point)
+
     def no_overflow(self):
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),
                              self.page.viewport_size["width"])
@@ -177,8 +186,12 @@ class ProjectsBrowser(unittest.TestCase):
                 add = self.page.get_by_test_id("wide-add")
                 expect(add).to_be_visible()
                 box = add.bounding_box()
-                self.assertGreater(box["x"], 780)
+                # P1: no "…" buttons the card does not draw, and Add Issue's trailing edge 27 pt in from the window.
+                self.assertAlmostEqual(1032 - (box["x"] + box["width"]), 27, delta=2)
                 self.assertGreaterEqual(box["height"], 44)
+                expect(self.page.get_by_test_id("project-menu")).to_have_count(0)
+                expect(self.page.get_by_test_id(re.compile("^issue-actions-"))).to_have_count(0)
+                self.assertEqual(0, self.page.locator('[data-testid="project-board"] [aria-label^="Move"]').count())
                 tabs = self.page.get_by_test_id("project-tabs").bounding_box()
                 self.assertAlmostEqual(tabs["height"], 32, delta=0.5)
                 self.assertAlmostEqual(tabs["x"], 246, delta=1)
@@ -243,9 +256,10 @@ class ProjectsBrowser(unittest.TestCase):
         expect(self.page.get_by_test_id("sidebar-toggle")).to_be_visible()
         self.page.wait_for_timeout(300)
         expect(self.page.get_by_test_id("projects-sidebar-title")).to_be_hidden()
-        self.page.get_by_test_id("issue-actions-WEB-1").tap()
+        self.page.get_by_test_id("open-issue-WEB-1").tap()
         self.page.wait_for_timeout(300)
-        expect(self.page.get_by_role("dialog", name="Move WEB-1")).to_be_visible()
+        expect(self.page.get_by_role("dialog", name="WEB-1")).to_be_visible()
+        expect(self.page.get_by_test_id("field-title")).to_be_focused()
         self.assertEqual("todo", self.workspace.issues[1]["status"])
 
     def test_status_picker_and_drag_move_an_issue(self):
@@ -259,6 +273,41 @@ class ProjectsBrowser(unittest.TestCase):
         self.page.get_by_test_id("issue-card-WEB-1").drag_to(self.lane("done"))
         expect(self.lane("done").get_by_test_id("issue-card-WEB-1")).to_be_visible()
         self.assertEqual("done", self.workspace.issues[1]["status"])
+
+    def test_keyboard_moves_an_issue_through_its_status_picker(self):
+        """Decision 007 by keyboard alone: Tab to the card, open it, choose In Progress in Status, and save."""
+        self.open()
+        card = self.page.get_by_test_id("open-issue-WEB-1")
+        card.focus()
+        self.page.keyboard.press("Enter")
+        expect(self.page.get_by_test_id("field-title")).to_be_focused()
+        status = self.page.get_by_test_id("field-status")
+        # The Kit's segmented host is itself a Tab stop before its selected segment (a Kit item, not this app's).
+        for _ in range(2):
+            self.page.keyboard.press("Tab")
+            if status.evaluate("(el) => el.shadowRoot.activeElement?.getAttribute('role') === 'tab'"):
+                break
+        expect(status.get_by_role("tab", name="To Do")).to_be_focused()
+        self.page.keyboard.press("ArrowRight")
+        expect(status.get_by_role("tab", name="In Progress")).to_have_attribute("aria-selected", "true")
+        self.page.keyboard.press("ControlOrMeta+s")
+        expect(self.lane("doing").get_by_test_id("issue-card-WEB-1")).to_be_visible()
+        expect(self.page.get_by_role("status").filter(has_text="Moved to In Progress")).to_be_visible()
+        self.assertEqual("doing", self.workspace.issues[1]["status"])
+
+    def test_card_menu_deletes_an_issue(self):
+        """Story 009 from the card's menu (a secondary click), and from the issue's own Delete."""
+        self.open()
+        self.page.get_by_test_id("open-issue-WEB-1").click(button="right")
+        self.button("Delete Issue").click()
+        expect(self.page.get_by_text("It cannot be brought back.")).to_be_visible()
+        self.page.get_by_test_id("confirm-delete").click()
+        expect(self.page.get_by_test_id("issue-card-WEB-1")).to_have_count(0)
+        expect(self.page.get_by_test_id("project-title")).to_be_focused()
+        self.page.get_by_test_id("open-issue-WEB-2").click()
+        self.page.get_by_test_id("editor-delete").click()
+        self.page.get_by_test_id("confirm-delete").click()
+        expect(self.page.get_by_test_id("issue-card-WEB-2")).to_have_count(0)
 
     def test_mount_without_trailing_slash_loads_packaged_modules(self):
         self.page.goto(self.url)
@@ -318,7 +367,10 @@ class ProjectsBrowser(unittest.TestCase):
         key.fill("FST")
         self.button("Add").press("Enter")
         expect(self.page.get_by_test_id("project-title")).to_contain_text("Field Study")
-        self.button("Project actions").tap()
+        # Story 003 without a More button: the project's own row opens its menu (here from the keyboard).
+        expect(self.page.get_by_test_id("project-menu")).to_have_count(0)
+        self.page.get_by_test_id("project-FST").press("Shift+F10")
+        expect(self.page.get_by_role("dialog", name="Project actions")).to_be_visible()
         self.button("Delete Project").tap()
         expect(self.page.get_by_text(re.compile("issues and .*pages are deleted"))).to_be_visible()
         self.button(re.compile(r"^(OK|Delete)$", re.I)).tap()
@@ -326,9 +378,11 @@ class ProjectsBrowser(unittest.TestCase):
         expect(self.page.get_by_test_id("project-FST")).to_have_count(0)
 
     def test_touch_move_undo_and_reload(self):
+        """Story 006 without an actions button: a long press on the card opens its menu, and so does Shift+F10."""
         self.open(402, 874)
-        self.page.get_by_test_id("issue-actions-WEB-1").tap()
-        expect(self.page.get_by_role("dialog", name="Move WEB-1")).to_be_visible()
+        self.long_press(self.page.get_by_test_id("open-issue-WEB-1"))
+        expect(self.page.get_by_role("dialog", name="WEB-1 actions")).to_be_visible()
+        expect(self.page.get_by_test_id("editor")).to_be_hidden()
         self.assertEqual("todo", self.workspace.issues[1]["status"])
         self.button("Move to In Progress").tap()
         moved = self.lane("doing").get_by_test_id("issue-card-WEB-1")
@@ -336,7 +390,8 @@ class ProjectsBrowser(unittest.TestCase):
         expect(self.page.get_by_role("status").filter(has_text="Moved to In Progress")).to_be_visible()
         self.button("Undo").tap()
         expect(self.lane("todo").get_by_test_id("issue-card-WEB-1")).to_be_visible()
-        self.page.get_by_test_id("issue-actions-WEB-1").press("Enter")
+        self.page.get_by_test_id("open-issue-WEB-1").press("Shift+F10")
+        expect(self.page.get_by_role("dialog", name="WEB-1 actions")).to_be_visible()
         self.button("Move to Done").press("Enter")
         expect(self.lane("done").get_by_test_id("issue-card-WEB-1")).to_be_visible()
         self.page.reload()

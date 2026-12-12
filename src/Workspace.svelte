@@ -1,5 +1,5 @@
 <script>
-  import { app, current, issueForm, newPage, projectForm, projectIssues, projectMenu, refresh, setLibrary, setTab } from './projects.svelte.js';
+  import { app, current, issueForm, newPage, projectForm, projectIssues, refresh, setLibrary, setTab } from './projects.svelte.js';
   import { projectColour, projectTileGlyph, tabs } from './project.js';
   import { viewTabs } from './segmented.js';
   import Board from './Board.svelte';
@@ -56,9 +56,6 @@
           <ui-button class="wide-add" configuration="filled" button-size="large" corner-style="capsule" content-insets="14 20" base-foreground-color="var(--ui-list-surface)" image="plus"
             title={pages ? 'New Page' : 'Add Issue'} aria-label={pages ? 'New Page' : 'Add Issue'} data-testid="wide-add"
             onprimaryActionTriggered={event => add(event.currentTarget)}></ui-button>
-          <button class="ui-toolbar-icon project-actions" type="button" aria-label="Project actions" data-testid="project-menu" onclick={projectMenu}>
-            <ui-image-view image="ellipsis" point-size="17" aria-hidden="true"></ui-image-view>
-          </button>
         </div>
         <ui-segmented-control class="ui-segmented-control--capsule" items="Board,Issues,Pages" selectedSegmentIndex={tabs.indexOf(app.tab)}
           aria-label="Project view" data-testid="project-tabs" use:viewTabs={app.tab}

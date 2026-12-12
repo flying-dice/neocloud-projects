@@ -1,5 +1,6 @@
 <script>
-  import { app, chooseProject, projectForm, projectIssues, refresh, setLibrary } from './projects.svelte.js';
+  import { app, chooseProject, projectForm, projectIssues, projectMenu, refresh, setLibrary } from './projects.svelte.js';
+  import { contextMenu } from './contextmenu.js';
   import { plural, projectColour, projectGlyph } from './project.js';
 </script>
 
@@ -28,7 +29,7 @@
           <li>
             <button class="ui-list-row ui-list-row--sidebar" type="button" aria-current={app.project === project.id}
               data-testid={'project-' + project.key} aria-label={`${project.name}, ${project.key}, ${open} open`}
-              onclick={() => chooseProject(project.id)}>
+              onclick={() => chooseProject(project.id)} use:contextMenu={() => projectMenu(project)}>
               <span class="ui-list-media" style:color={projectColour(project)}>
                 <ui-image-view image={projectGlyph(project)} point-size="17" tint-color="currentColor" aria-hidden="true"></ui-image-view>
               </span>

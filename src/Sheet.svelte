@@ -27,7 +27,7 @@
   aria-labelledby="editor-title" data-testid="editor" oncancel={cancelled}>
   {#if editor}
     <form class="ui-sheet-form sheet-form" novalidate oninput={edited} onsubmit={event => { event.preventDefault(); submitEditor(); }}>
-      <header class="ui-title-bar sheet-bar">
+      <header class="ui-title-bar ui-sheet-header">
         <button class="ui-toolbar-back" type="button" data-testid="editor-cancel" onclick={leaveEditor}><span>{editor.back}</span></button>
         <h2 id="editor-title" class="ui-title-bar-title ui-title-bar-title--inline sheet-title">{editor.title}</h2>
         <button class="ui-toolbar-back" type="submit" disabled={!canSave(editor)} data-testid="editor-save"><strong>{editor.submit}</strong></button>
@@ -82,7 +82,7 @@
       {/if}
     </form>
   {:else if page}
-    <header class="ui-title-bar sheet-bar">
+    <header class="ui-title-bar ui-sheet-header">
       <button class="ui-toolbar-back" type="button" data-testid="reader-back" onclick={readerBack}>
         <ui-image-view image="chevron.backward" point-size="17" symbol-weight="semibold" tint-color="currentColor" aria-hidden="true"></ui-image-view>
         <span>{parent?.title || 'Pages'}</span>

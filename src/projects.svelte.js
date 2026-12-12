@@ -254,8 +254,8 @@ function removeRecord(path, name, message, onDeleted) {
   ]);
 }
 
-export function projectMenu() {
-  const project = current();
+/** The project's menu (story 003), opened from its row in the sidebar: the card draws no More button. */
+export function projectMenu(project = current()) {
   if (!project) return;
   confirmAction('Project actions', '', [
     { label: 'Delete Project', test: 'delete-project', danger: true, run: () => removeRecord(`projects/${project.id}`,
@@ -351,7 +351,7 @@ export function editPage(page, created = false) {
   });
 }
 
-// ── Moving issues: the card menu, dragging, and Undo ──
+// ── Moving issues: the card's menu, its Status picker, dragging, and Undo ──
 
 function announceMove(issue, status, undo = false) {
   toast(`Moved to ${statuses[status]}`, undo ? undefined : () => moveIssue({ ...issue, status }, issue.status, true));
@@ -368,11 +368,15 @@ export async function moveIssue(issue, status, undo = false) {
   }
 }
 
+/** The card's actions menu (story 006, the prototype's card menu): the moves to the other columns and Delete Issue. */
 export function cardMenu(issue) {
-  confirmAction(`Move ${issue.key}`, '', [
+  confirmAction(`${issue.key} actions`, '', [
     ...Object.entries(statuses).filter(([key]) => key !== issue.status).map(([key, name]) => ({
       label: `Move to ${name}`, test: `move-to-${key}`, run: () => moveIssue(issue, key),
     })),
+    { label: 'Delete Issue', test: 'delete-issue', danger: true,
+      run: () => removeRecord(`issues/${issue.id}`, issue.title, 'It cannot be brought back.',
+        () => byTestId('project-title')?.focus({ preventScroll: true })) },
     { label: 'Cancel' },
   ]);
 }
